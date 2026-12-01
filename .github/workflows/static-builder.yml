@@ -91,7 +91,7 @@ jobs:
       - name: Build
         uses: docker/build-push-action@v7
         with:
-          platforms: ${{ matrix.platforms }}
+          platforms: ${{ matrix.platform }}
           load: false
           push: false
           tags: netdata/static-builder:test
