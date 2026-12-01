@@ -15,10 +15,8 @@ ENV DEBIAN_FRONTEND=noninteractive
 # Dummy Sentry DSN
 ENV SENTRY_DSN="https://1ea0662a@o01e.ingest.sentry.io/dummy"
 
-RUN apt-get update && \
+RUN apt-get -o APT::Update::Error-Mode=any update && \
     apt-get upgrade -y && \
-    apt-get install -y --no-install-recommends \
-                       dpkg-dev && \
     apt-get install -y --no-install-recommends \
                        bison \
                        build-essential \
@@ -65,8 +63,10 @@ RUN apt-get update && \
                        wget \
                        zlib1g-dev && \
     openssl rehash && \
-    dpkg-architecture --equal armhf || apt-get install -y --no-install-recommends \
-                       libxen-dev && \
+    arch="$(dpkg --print-architecture)" && \
+    if [ "$arch" != armhf ]; then \
+        apt-get install -y --no-install-recommends libxen-dev; \
+    fi && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
