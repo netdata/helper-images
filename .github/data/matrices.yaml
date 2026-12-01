@@ -82,6 +82,8 @@ package-builders:
         - linux/amd64
         - linux/arm64/v8
     - <<: *opensuse
+      os: opensuse16.1
+    - <<: *opensuse
       os: opensuse16.0
     - &oracle
       os: oraclelinux10
