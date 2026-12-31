@@ -10,6 +10,10 @@ ENV VERSION=0.1
 # Dummy Sentry DSN
 ENV SENTRY_DSN="https://1ea0662a@o01e.ingest.sentry.io/dummy"
 
+# libcurl-devel needs the full libcurl4, which conflicts with the base image's libcurl-mini4.
+# Remove it only if zypper update left it installed: zypper fails when the package is already gone.
+# Unquoted on purpose, so that an empty result adds no argument.
+# hadolint ignore=SC2046
 RUN zypper update -y && \
     zypper install -y --allow-downgrade -- \
                       bison \
@@ -28,6 +32,7 @@ RUN zypper update -y && \
                       json-glib-devel \
                       judy-devel \
                       libatomic1 \
+                      $(rpm -q --quiet libcurl-mini4 && echo -libcurl-mini4) \
                       libcurl-devel \
                       libelf-devel \
                       liblz4-devel \
